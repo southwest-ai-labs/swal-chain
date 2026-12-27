@@ -36,7 +36,7 @@ mod sig64_serde {
 
 /// Injectable Post-Quantum signature verifier trait.
 ///
-/// Compatible implementations must match (`ml-dsa = "=0.1.1"`):
+/// Compatible implementations must match (`ml-dsa = "=0.1.3"`):
 /// - Algorithm: NIST FIPS 204 ML-DSA-65
 /// - Public key: 1,952 bytes (`EncodedVerifyingKey<MlDsa65>`)
 /// - Signature: 3,309 bytes (`EncodedSignature<MlDsa65>`)
@@ -45,7 +45,7 @@ pub trait PqVerifier: Send + Sync {
     fn verify_ml_dsa_65(&self, public_key: &[u8], message: &[u8], signature: &[u8]) -> bool;
 }
 
-/// Production FIPS 204 ML-DSA-65 verifier backed by RustCrypto `ml-dsa = "=0.1.1"`.
+/// Production FIPS 204 ML-DSA-65 verifier backed by RustCrypto `ml-dsa = "=0.1.3"`.
 /// Compiles natively on Linux/macOS/Android/iOS and `wasm32-unknown-unknown` with zero C deps.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct Fips204MlDsa65Verifier;

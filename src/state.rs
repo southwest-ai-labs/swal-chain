@@ -1109,6 +1109,12 @@ impl SwalState {
                 if next.datasets.contains_key(dataset_id) {
                     return Err(SwalError::DatasetAlreadyListed);
                 }
+                // The first creator keeps a content hash; it may list it again itself.
+                if next.datasets.values().any(|listing| {
+                    listing.content_hash == *content_hash && listing.creator != sender_id
+                }) {
+                    return Err(SwalError::DatasetContentAlreadyListed);
+                }
                 next.datasets.insert(
                     *dataset_id,
                     DatasetListing {
@@ -1131,6 +1137,9 @@ impl SwalState {
                 let Some(listing) = next.datasets.get(dataset_id).cloned() else {
                     return Err(SwalError::DatasetNotFound);
                 };
+                if listing.creator == sender_id {
+                    return Err(SwalError::SelfPurchase);
+                }
                 if next
                     .access_receipts
                     .get(dataset_id)
