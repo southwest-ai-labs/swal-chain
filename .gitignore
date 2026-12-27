@@ -1,0 +1,8 @@
+target/
+node_modules/
+swal-data/
+*.log
+.env
+.env.*
+__pycache__/
+.DS_Store

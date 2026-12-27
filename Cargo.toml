@@ -1,0 +1,37 @@
+[package]
+name = "swal-chain"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.95"
+license = "AGPL-3.0-only"
+description = "Experimental single-node application ledger with hybrid Ed25519 + ML-DSA-65 signatures"
+repository = "https://github.com/southwest-ai-labs/swal-chain"
+readme = "README.md"
+publish = false
+
+[features]
+default = ["node"]
+node = ["dep:tokio", "dep:axum"]
+wasm = []
+
+[[bin]]
+name = "swal-node"
+path = "src/bin/swal-node.rs"
+required-features = ["node"]
+
+[dependencies]
+axum = { version = "0.8", optional = true }
+ed25519-dalek = "2.1"
+ml-dsa = "=0.1.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"], optional = true }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[workspace]
+members = ["vault-signer"]
