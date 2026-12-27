@@ -8,6 +8,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Signing keys cross the public API, so wallets must move in the same step.
+      - dependency-name: ed25519-dalek
+        update-types: ["version-update:semver-major"]
+      # ed25519-dalek 2 still needs sha2 0.10; two versions would ship together.
+      - dependency-name: sha2
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
