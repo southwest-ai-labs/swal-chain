@@ -14,7 +14,7 @@ Metal-level hybrid **Ed25519 + NIST FIPS 204 ML-DSA-65** signer and local verifi
 swal-chain = { path = "..", default-features = false, features = ["wasm"] }
 ```
 
-This guarantees binary-exact alignment on canonical types, domain separators, and `ml-dsa = "=0.1.1"` hybrid signature envelopes without pulling `tokio`, `axum`, or `std::fs` into mobile/desktop hardware vault builds.
+This guarantees binary-exact alignment on canonical types, domain separators, and `ml-dsa = "=0.1.3"` hybrid signature envelopes without pulling `tokio`, `axum`, or `std::fs` into mobile/desktop hardware vault builds.
 
 ### Security Invariants
 

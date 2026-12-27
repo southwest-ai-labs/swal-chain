@@ -55,6 +55,8 @@ The on-chain `DataMarketplace` stores dataset listings (`dataset_id`, `creator`,
   - **90%** (`MARKETPLACE_CREATOR_BPS = 9_000` bps) to the dataset creator.
   - **8%** (`MARKETPLACE_BURN_BPS = 800` bps) permanently burned (`total_burned`).
   - **2%** (`MARKETPLACE_POOL_BPS = 200` bps) returned to the genesis-locked `IncentivePool`.
+- **Purchase guards:** a creator cannot buy its own dataset (`SelfPurchase`), and a `content_hash` listed by one creator cannot be listed by another (`DatasetContentAlreadyListed`). The second rule compares hashes only: the same data encrypted again has a different hash and is not detected.
+- **Not implemented yet:** any account can list a dataset, sales settle immediately, and there is no refund or dispute process.
 - **Off-chain sandbox access verification:** Before releasing decryption keys, a data host queries `swal-node` at:
 
   ```http
@@ -82,6 +84,6 @@ Accounts may carry a `VestingSchedule` with `total`, `cliff_height`, and `end_he
 
 `swal-chain` pairs classical Ed25519 with NIST FIPS 204 post-quantum ML-DSA-65:
 
-- **Pinned PQ implementation:** `ml-dsa = "=0.1.1"` (`ML_DSA_65_PUBLIC_KEY_LEN = 1952` bytes, `ML_DSA_65_SIG_LEN = 3309` bytes, `ML_DSA_65_SEED_LEN = 32` bytes).
+- **Pinned PQ implementation:** `ml-dsa = "=0.1.3"` (`ML_DSA_65_PUBLIC_KEY_LEN = 1952` bytes, `ML_DSA_65_SIG_LEN = 3309` bytes, `ML_DSA_65_SEED_LEN = 32` bytes).
 - **Hardware root of trust & signer isolation:** Master Ed25519 + ML-DSA-65 keys remain inside the hardware vault (`SWAL Vault`, using the workspace [`swal-vault-signer`](../vault-signer/README.md) crate). High-value operations (`TransferSwal`, `TransferUsdc`, `AmmSwap`, `ListDataset`, `BuyDatasetAccess`, `RequestBridgeWithdraw`, `RegisterHybridKey`, `RevokeDelegation`) require explicit user confirmation.
 - **Scoped `SessionDelegation` for PWAs:** Offline-first PWAs operate with ephemeral keys authorized by a hybrid-signed `SessionDelegation` bounded by `allowed_app`, `max_karma_txs`, and `expires_at_height`. Delegations are strictly restricted to `DelegatedAttestEvent` (prohibited for transfers, AMM swaps, or marketplace actions) and are immediately invalidated on revocation or honeypot trigger (anti-TOCTOU).

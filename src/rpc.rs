@@ -594,6 +594,7 @@ fn map_error(err: &SwalError) -> (StatusCode, Json<ErrorResponse>) {
     let status = match err {
         SwalError::DuplicateAttestation
         | SwalError::DatasetAlreadyListed
+        | SwalError::DatasetContentAlreadyListed
         | SwalError::AlreadyPurchased
         | SwalError::GovernanceActionAlreadyExecuted { .. }
         | SwalError::WorkProofAlreadyConsumed { .. } => StatusCode::CONFLICT,
@@ -605,9 +606,9 @@ fn map_error(err: &SwalError) -> (StatusCode, Json<ErrorResponse>) {
         | SwalError::SubsystemPaused { .. }
         | SwalError::StorageIo(_)
         | SwalError::TransportError(_) => StatusCode::SERVICE_UNAVAILABLE,
-        SwalError::HoneypotTriggered { .. } | SwalError::IncentivePoolNonWithdrawable => {
-            StatusCode::FORBIDDEN
-        }
+        SwalError::HoneypotTriggered { .. }
+        | SwalError::IncentivePoolNonWithdrawable
+        | SwalError::SelfPurchase => StatusCode::FORBIDDEN,
         SwalError::InvalidSignature
         | SwalError::HybridSignatureRequired
         | SwalError::MissingPqPublicKey

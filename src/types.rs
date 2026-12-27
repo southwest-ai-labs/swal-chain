@@ -449,6 +449,10 @@ pub enum SwalError {
     IncentivePoolNonWithdrawable,
     #[error("dataset is already listed on-chain")]
     DatasetAlreadyListed,
+    #[error("dataset content is already listed by another creator")]
+    DatasetContentAlreadyListed,
+    #[error("a creator cannot buy access to its own dataset")]
+    SelfPurchase,
     #[error("dataset not found on-chain")]
     DatasetNotFound,
     #[error("buyer already holds an access receipt for this dataset")]
